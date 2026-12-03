@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+@theme {
+  /* Fonts */
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-display: 'Baloo 2', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+
+  /* Amber yellow: the main color (buttons, accent headings, dish prices) */
+  --color-brand-50: #fff8ec; /* cream background of sections (template: menu section background) */
+  --color-brand-100: #fdebd0; /* "peach" background of cards (template: the 01 02 03 04 cards, testimonials) */
+  --color-brand-200: #fbdba6;
+  --color-brand-400: #f9c35f;
+  --color-brand-500: #f7b24d; /* yellow of buttons and accent headings */
+  --color-brand-600: #c9780f; /* deep yellow: button hover, and DISH PRICE color (enough 3:1 contrast for large text) */
+  --color-brand-700: #9a5f00; /* deep yellow for TEXT on light backgrounds (enough contrast) */
+
+  /* Orange-red: highlighted secondary button (template: "Check Menu" button, "Customer" text) */
+  --color-accent-500: #ff5b2e;
+  --color-accent-600: #e84a1d;
+
+  /* Dark text and backgrounds */
+  --color-ink-900: #1f2330; /* headings */
+  --color-ink-700: #3b4254;
+  --color-ink-500: #6b7389; /* blue-gray body text like the template */
+  --color-dark-900: #1a1410; /* very dark brown background of the top banner */
+  --color-dark-700: #3a3a3a; /* dark gray background of the footer */
+  --color-dark-800: #2e2e2e; /* opening hours box in the footer */
+
+  /* Red used only for errors */
+  --color-danger-600: #c2362b;
+  --color-danger-700: #a02a21;
+
+  /* TEXT color placed on a yellow background. The template uses white text (low contrast, about 2:1).
+     We use dark text to meet the WCAG standard as the assignment recommends.
+     To match the template 100%: change the value below to #ffffff. */
+  --color-on-brand: #1f2330;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink-700);
+}
+
+/* Headings use the heavy rounded font like the template */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--color-ink-900);
+  line-height: 1.15;
+}
+
+/* Show an outline for keyboard users (accessibility requirement of the assignment) */
+:focus-visible {
+  outline: 2px solid var(--color-brand-700);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* [UI REDESIGN] Template button shape: three rounded corners, square bottom-right corner */
+  .btn-shape {
+    border-radius: 9999px 9999px 0 9999px;
+  }
+
+  /* Hollow text with only an outline (template: "Favorite" in the banner, the numbers 01 02 03 04) */
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--outline-color, #ffffff); /* outline color; change with the class [--outline-color:...] */
+  }
+
+  /* Small divider line with a diamond in the middle, below the handwriting line (template: below "About Us") */
+  .diamond-divider {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 12px;
+  }
+  .diamond-divider::before,
+  .diamond-divider::after {
+    content: '';
+    width: 28px;
+    height: 2px;
+    background: var(--color-brand-500);
+  }
+  .diamond-divider span {
+    width: 8px;
+    height: 8px;
+    background: var(--color-brand-500);
+    transform: rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
