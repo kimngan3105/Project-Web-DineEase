@@ -1,0 +1,25 @@
+﻿Table,Index,Columns,Unique,Used by
+users,PRIMARY,user_id,YES,Primary key
+users,idx_users_role,role,NO,Admin user lists by role
+users,uq_users_email,email,YES,Uniqueness rule
+categories,PRIMARY,category_id,YES,Primary key
+categories,uq_categories_name,category_name,YES,Uniqueness rule
+menu_items,PRIMARY,item_id,YES,Primary key
+menu_items,idx_menu_items_category_avail,"category_id,is_active,is_available",NO,"Menu filter by category (7.2, 7.4)"
+menu_items,idx_menu_items_name_search,item_name_search,NO,Menu search by name prefix
+menu_items,uq_menu_items_name,item_name,YES,Uniqueness rule
+orders,PRIMARY,order_id,YES,Primary key
+orders,fk_orders_table,table_id,NO,Foreign key lookup
+orders,fk_orders_voucher,voucher_id,NO,Foreign key lookup
+orders,idx_orders_created,created_at,NO,Dashboard by date (9.x)
+orders,idx_orders_status_created,"order_status,created_at",NO,"Staff board / pending orders (8.10, 8.11)"
+orders,idx_orders_user_created,"user_id,created_at",NO,"My orders, newest first (8.6)"
+orders,uq_orders_code,order_code,YES,Uniqueness rule
+order_details,PRIMARY,order_detail_id,YES,Primary key
+order_details,idx_order_details_item,item_id,NO,"Best sellers, FK check"
+order_details,uq_order_details_item,"order_id,item_id",YES,Uniqueness rule
+dining_tables,PRIMARY,table_id,YES,Primary key
+dining_tables,uq_dining_tables_code,table_code,YES,Uniqueness rule
+vouchers,PRIMARY,voucher_id,YES,Primary key
+vouchers,idx_vouchers_validity,"is_active,valid_from,valid_to",NO,Active/upcoming voucher list (8.2a)
+vouchers,uq_vouchers_code,code,YES,Uniqueness rule

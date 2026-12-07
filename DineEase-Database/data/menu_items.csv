@@ -1,0 +1,36 @@
+﻿item_id,category_id,item_name,description,price,image_url,is_available,is_active,created_at,updated_at
+1,1,Gỏi Cuốn Tôm Thịt,"Fresh rice paper rolls with shrimp, pork, herbs and peanut dipping sauce (2 rolls).",45000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+2,1,Chả Giò Rế,"Crispy net-wrapped spring rolls with pork and taro, served with fish sauce.",55000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+3,1,Gỏi Ngó Sen Tôm Thịt,"Lotus stem salad with shrimp, pork, herbs and roasted peanuts.",65000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+4,1,Đậu Hũ Chiên Sả,Fried tofu tossed with lemongrass and chili. Vegetarian.,40000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+5,1,Nem Nướng Nha Trang,Grilled pork sausage rolls with rice paper and herbs.,60000.00,,0,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+6,2,Phở Bò Tái,Rice noodle soup with rare beef slices in a 12-hour beef bone broth.,65000.00,,1,1,2026-10-01 08:00:00,2026-12-01 08:00:00
+7,2,Phở Gà,Rice noodle soup with shredded free-range chicken.,60000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+8,2,Bún Bò Huế,Spicy lemongrass beef noodle soup from Hue with beef shank and pork knuckle.,70000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+9,2,Hủ Tiếu Nam Vang,"Clear pork broth noodle soup with shrimp, minced pork and quail eggs.",65000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+10,2,Bún Riêu Cua,Crab and tomato noodle soup with tofu and fresh herbs.,60000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+11,3,Cơm Gà Nướng Sả,"Lemongrass grilled chicken with steamed rice, pickles and soup.",55000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+12,3,Cơm Tấm Sườn Bì Chả,"Broken rice with grilled pork chop, shredded pork skin and egg meatloaf.",60000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+13,3,Cơm Chiên Dương Châu,"Yangzhou fried rice with shrimp, Chinese sausage and egg.",55000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+14,3,Cơm Bò Lúc Lắc,Shaking beef cubes with tomato rice and watercress salad.,85000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+15,4,Cá Kho Tộ,"Caramelized braised catfish in a clay pot, served with rice.",95000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+16,4,Gà Kho Gừng,Chicken braised with ginger and caramel sauce.,85000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+17,4,Canh Chua Cá Lóc,Sweet and sour snakehead fish soup with pineapple and tamarind (for 2-3 people).,90000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+18,4,Sườn Nướng Mật Ong,Honey-glazed grilled pork ribs with steamed rice.,110000.00,,0,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+19,5,Bánh Mì Thịt Nướng,"Baguette with grilled pork, pate, pickled vegetables and cilantro.",35000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+20,5,Bánh Mì Ốp La,"Baguette with two fried eggs, pate and chili sauce.",30000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+21,5,Bánh Xèo Miền Tây,"Crispy turmeric pancake with shrimp, pork and bean sprouts.",55000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+22,5,Khoai Tây Chiên,French fries with chili salt.,35000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+23,5,Gà Rán Giòn,Crispy fried chicken (3 pieces) with fish sauce glaze.,65000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+24,6,Chè Ba Màu,"Three-color sweet soup with mung bean, red bean, jelly and coconut milk.",30000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+25,6,Bánh Flan,Caramel custard with a splash of black coffee.,25000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+26,6,Chè Khúc Bạch,Almond panna cotta cubes with lychee and longan.,35000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+27,6,Sữa Chua Nếp Cẩm,Yogurt with purple sticky rice.,30000.00,,0,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+28,7,Cà Phê Sữa Đá,Vietnamese iced coffee with condensed milk.,29000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+29,7,Cà Phê Đen Đá,Strong Vietnamese iced black coffee.,25000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+30,7,Trà Đào Cam Sả,Peach tea with orange and lemongrass.,39000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+31,7,Nước Ép Cam,Freshly squeezed orange juice.,35000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+32,7,Sinh Tố Bơ,Avocado smoothie with condensed milk.,45000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+33,7,Trà Đá,"Iced green tea, free refill.",5000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00
+34,7,Nước Mía,Sugarcane juice with kumquat. Removed from the menu.,20000.00,,0,0,2026-10-01 08:00:00,2026-10-01 08:00:00
+35,8,Bánh Chưng,Square sticky rice cake with pork and mung bean (Tet special).,90000.00,,1,1,2026-10-01 08:00:00,2026-10-01 08:00:00

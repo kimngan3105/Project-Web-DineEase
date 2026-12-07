@@ -1,0 +1,16 @@
+﻿Table.column,Value,Meaning
+users.role,CUSTOMER,"Registers on the website, orders food, sees only own orders"
+users.role,STAFF,"Sees all orders, updates statuses, marks dishes sold out"
+users.role,ADMIN,"Everything staff can do + manage menu, categories, vouchers, users, dashboard"
+orders.order_type,DINE_IN,Eat at the restaurant; table_id required
+orders.order_type,TAKEAWAY,Pick up; table_id must be NULL
+orders.order_status,PENDING,"Just placed, waiting for staff. Customer may cancel."
+orders.order_status,CONFIRMED,Accepted by staff
+orders.order_status,PREPARING,Kitchen is cooking
+orders.order_status,READY,Ready to serve / pick up
+orders.order_status,SERVED,Delivered to the table or handed over
+orders.order_status,PAID,"Paid, final. Counts as revenue. paid_at is set."
+orders.order_status,CANCELLED,Cancelled by customer (PENDING) or rejected by staff (PENDING/CONFIRMED). Final.
+orders.payment_method,CASH / CARD / TRANSFER,"Simulated: only the choice is recorded, payment happens at the restaurant"
+vouchers.discount_type,PERCENT,"discount = subtotal x value / 100, capped by max_discount"
+vouchers.discount_type,FIXED,discount = value (never more than subtotal)

@@ -1,0 +1,8 @@
+﻿Table,Core / Supporting,Purpose,Primary key,Columns
+users,Core,"Customer, staff and admin accounts (register, login, profile, user management).",user_id,10
+categories,Core,Food categories used for the menu filter chips.,category_id,5
+menu_items,Core,Dishes and drinks with their current price and availability.,item_id,11
+orders,Core,"One row per customer order: type, table, status, payment choice, voucher and money totals.",order_id,17
+order_details,Core,"The dishes inside an order, with the price and name copied at order time.",order_detail_id,7
+dining_tables,Supporting (used by the frontend),Restaurant tables a customer can choose for a DINE_IN order.,table_id,4
+vouchers,Supporting (used by the frontend),Promo codes shown on the home page and applied at checkout.,voucher_id,19

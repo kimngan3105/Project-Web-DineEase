@@ -1,0 +1,8 @@
+﻿voucher_id,code,title,description,discount_type,discount_value,max_discount,min_subtotal,order_type,first_order_only,usage_limit,per_user_limit,valid_from,valid_to,is_featured,is_active,image_url,created_at,updated_at
+1,WELCOME10,Welcome Offer 10%,10% off your first DineEase order.,PERCENT,10.00,30000.00,0.00,,1,,1,2026-01-01 00:00:00,2027-12-31 23:59:59,0,1,,2026-10-01 08:00:00,2026-10-01 08:00:00
+2,TAKEAWAY20K,Takeaway Saver,"20,000 VND off takeaway orders from 100,000 VND.",FIXED,20000.00,,100000.00,TAKEAWAY,0,,,2026-11-01 00:00:00,2027-03-31 23:59:59,0,1,,2026-10-01 08:00:00,2026-10-01 08:00:00
+3,LUNCH15,Lunch Together 15%,"15% off dine-in orders from 150,000 VND.",PERCENT,15.00,50000.00,150000.00,DINE_IN,0,,3,2026-11-01 00:00:00,2027-06-30 23:59:59,0,1,,2026-10-01 08:00:00,2026-10-01 08:00:00
+4,FAMILY50K,Family Feast,"50,000 VND off orders from 400,000 VND. Great for groups.",FIXED,50000.00,,400000.00,,0,200,2,2026-11-15 00:00:00,2027-01-31 23:59:59,1,1,,2026-10-01 08:00:00,2026-10-01 08:00:00
+5,TET2027,Lunar New Year 2027,20% off during Tet holiday week.,PERCENT,20.00,80000.00,200000.00,,0,500,1,2027-01-25 00:00:00,2027-02-20 23:59:59,0,1,,2026-10-01 08:00:00,2026-10-01 08:00:00
+6,OCTOBER30K,October Treat,"30,000 VND off orders from 200,000 VND. Expired.",FIXED,30000.00,,200000.00,,0,100,1,2026-10-01 00:00:00,2026-10-31 23:59:59,0,1,,2026-10-01 08:00:00,2026-10-01 08:00:00
+7,TESTDISABLED,Disabled Test Code,"Disabled by admin, must always be rejected.",PERCENT,50.00,100000.00,0.00,,0,,1,2026-01-01 00:00:00,2027-12-31 23:59:59,0,0,,2026-10-01 08:00:00,2026-10-01 08:00:00

@@ -1,0 +1,15 @@
+﻿user_id,full_name,email,password_hash,phone,address,role,is_active,created_at,updated_at
+1,Pham Minh Quan,admin@dineease.vn,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0901000001,,ADMIN,1,2026-09-01 08:00:00,2026-09-01 08:00:00
+2,Vo Thanh Tam,tam.staff@dineease.vn,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0901000002,,STAFF,1,2026-09-01 08:10:00,2026-09-01 08:10:00
+3,Dang Ngoc Lan,lan.staff@dineease.vn,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0901000003,,STAFF,1,2026-09-05 09:00:00,2026-09-05 09:00:00
+4,Nguyen Thu Ha,ha.nguyen@example.com,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0912345601,"12 Nguyen Du, District 1, Ho Chi Minh City",CUSTOMER,1,2026-10-02 19:12:00,2026-10-02 19:12:00
+5,Tran Quang Huy,huy.tran@example.com,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0912345602,"45 Le Loi, Thu Duc City",CUSTOMER,1,2026-10-05 11:30:00,2026-10-05 11:30:00
+6,Le Minh Chau,chau.le@example.com,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0912345603,,CUSTOMER,1,2026-10-08 12:05:00,2026-10-08 12:05:00
+7,Hoang Gia Bao,bao.hoang@example.com,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0912345604,"VNU Dormitory Zone A, Dong Hoa Ward",CUSTOMER,1,2026-10-12 18:40:00,2026-10-12 18:40:00
+8,Bui Khanh Linh,linh.bui@example.com,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0912345605,,CUSTOMER,1,2026-10-15 20:01:00,2026-10-15 20:01:00
+9,Do Duc Anh,anh.do@example.com,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0912345606,"88 Vo Van Ngan, Thu Duc City",CUSTOMER,1,2026-10-20 07:45:00,2026-10-20 07:45:00
+10,Ngo Phuong Thao,thao.ngo@example.com,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0912345607,,CUSTOMER,1,2026-10-28 13:22:00,2026-10-28 13:22:00
+11,Vu Hai Nam,nam.vu@example.com,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0912345608,"5 Pham Van Dong, Thu Duc City",CUSTOMER,1,2026-11-03 17:10:00,2026-11-03 17:10:00
+12,Phan My Duyen,duyen.phan@example.com,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0912345609,,CUSTOMER,1,2026-11-10 10:00:00,2026-11-10 10:00:00
+13,Truong Tuan Kiet,kiet.truong@example.com,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0912345610,,CUSTOMER,1,2026-11-25 21:15:00,2026-11-25 21:15:00
+14,Ly Hoang Phuc,phuc.ly@example.com,$2a$10$D/h3g9JV/ldUgqbduqfa6.GZ5S2pW30Gn/9rIakvQbNNJwNB2K9VG,0912345611,,CUSTOMER,0,2026-11-02 09:30:00,2026-11-02 09:30:00

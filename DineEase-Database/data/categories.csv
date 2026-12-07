@@ -1,0 +1,9 @@
+﻿category_id,category_name,description,sort_order,is_active
+1,Appetizers,"Fresh rolls, crispy rolls and light starters to share.",1,1
+2,Noodle Soups,"Pho, bun and hu tieu in slow-cooked broths.",2,1
+3,Rice Dishes,Broken rice and rice plates served with soup and pickles.,3,1
+4,Main Course,"Family-style dishes to share, best with steamed rice.",4,1
+5,Fast Food,"Quick bites: banh mi, banh xeo and fried snacks.",5,1
+6,Desserts,"Sweet soups, flan and traditional Vietnamese desserts.",6,1
+7,Drinks,"Vietnamese coffee, fruit teas, juices and smoothies.",7,1
+8,Seasonal Specials,Limited dishes for holidays such as Tet. Hidden outside the season.,8,0

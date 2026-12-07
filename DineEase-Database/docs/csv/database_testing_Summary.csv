@@ -1,0 +1,14 @@
+﻿Area,Test cases,Passed,Failed
+Users,7,7,0
+Orders,14,14,0
+Menu,6,6,0
+OrderDetails,4,4,0
+Vouchers,10,10,0
+Integrity,4,4,0
+Transactions,4,4,0
+Sample data,2,2,0
+TOTAL,51,51,0
+,,,
+Environment,"MySQL 8.0 (InnoDB, utf8mb4_0900_ai_ci, STRICT_TRANS_TABLES).",,
+Method,"Automated: tools/run_tests.py re-imports database.sql + sample_data.sql before EVERY test case, runs it, and records the real MySQL result.",,
+Run date,2026-12-05,,
