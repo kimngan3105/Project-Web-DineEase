@@ -1,19 +1,19 @@
 # ERD
 
-ERD của schema PostgreSQL hiện tại (14 bảng), vẽ từ `backend/src/main/resources/db/migration/V1__create_schema.sql`.
+ERD of the current PostgreSQL schema (14 tables), drawn from `backend/src/main/resources/db/migration/V1__create_schema.sql`.
 
 ![DineEase ERD](DineEase_ERD.png)
 
-| File | Nội dung |
+| File | Content |
 |---|---|
-| `make_erd.py` | Đọc file SQL migration và ghi ra `DineEase_ERD.dot` (không cần kết nối DB) |
-| `DineEase_ERD.dot` | Nguồn Graphviz |
-| `DineEase_ERD.svg` / `.png` | Bản đã render |
+| `make_erd.py` | Reads the SQL migration and writes `DineEase_ERD.dot` (no database connection needed) |
+| `DineEase_ERD.dot` | Graphviz source |
+| `DineEase_ERD.svg` / `.png` | Rendered diagram |
 
-Ba nhóm bảng: **A. Users and security** (xanh dương), **B. Menu and stock** (xanh lá), **C. Orders and operations** (nâu).
-Các khóa ngoại audit `created_by` / `updated_by` → `users` có trong mọi bảng nghiệp vụ nhưng không vẽ, để sơ đồ dễ đọc.
+Three table groups: **A. Users and security** (blue), **B. Menu and stock** (green), **C. Orders and operations** (brown).
+Every business table also has the audit foreign keys `created_by` / `updated_by` → `users`. They are not drawn, to keep the diagram readable.
 
-## Vẽ lại sau khi đổi schema
+## Redraw after a schema change
 
 ```powershell
 python database/erd/make_erd.py
@@ -21,4 +21,4 @@ dot -Tsvg database/erd/DineEase_ERD.dot -o database/erd/DineEase_ERD.svg
 dot -Tpng -Gdpi=150 database/erd/DineEase_ERD.dot -o database/erd/DineEase_ERD.png
 ```
 
-Nếu thêm bảng hoặc khóa ngoại mới, khai báo nó trong `MODULES` và `CARD` ở đầu `make_erd.py`. Script sẽ báo lỗi nếu có bảng chưa được xếp vào nhóm nào.
+When you add a table or a foreign key, declare it in `MODULES` and `CARD` at the top of `make_erd.py`. The script stops with an error if a table is not placed in a group.
