@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { nextSort, parseSort } from '../utils/sort.js';
 
 export default function DataTable({
   columns,
@@ -9,14 +10,16 @@ export default function DataTable({
   empty = 'Nothing here yet.',
   onRowClick,
 }) {
-  const [sortField, sortDir] = (sort || '').split(',');
+  const keys = parseSort(sort);
   return (
     <div className="overflow-x-auto rounded border border-night-700">
       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
         <thead className="bg-night-850 text-xs text-cream-400">
           <tr>
             {columns.map((c) => {
-              const active = sortField === c.sortKey;
+              const position = keys.findIndex((k) => k.field === c.sortKey);
+              const active = position >= 0;
+              const sortDir = active ? keys[position].dir : null;
               const Icon = !active ? ArrowUpDown : sortDir === 'asc' ? ArrowUp : ArrowDown;
               return (
                 <th
@@ -29,10 +32,14 @@ export default function DataTable({
                     <button
                       type="button"
                       className={`inline-flex cursor-pointer items-center gap-1 hover:text-gold-200 ${active ? 'text-gold-300' : ''}`}
-                      onClick={() => onSort(`${c.sortKey},${active && sortDir === 'asc' ? 'desc' : 'asc'}`)}
+                      title="Click to sort. Shift-click to add a second or third sort column."
+                      onClick={(e) => onSort(nextSort(sort, c.sortKey, e.shiftKey))}
                     >
                       {c.label}
                       <Icon size={13} aria-hidden="true" />
+                      {active && keys.length > 1 && (
+                        <span className="tabular-nums text-[10px] text-gold-400">{position + 1}</span>
+                      )}
                     </button>
                   ) : (
                     c.label

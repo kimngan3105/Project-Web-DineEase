@@ -9,6 +9,7 @@ import { PageSpinner } from '../components/Spinner.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import { useToast } from '../components/Toast.jsx';
 import { useAsync } from '../hooks/useAsync.js';
+import { useOrderStream } from '../hooks/useOrderStream.js';
 import {
   FINAL_STATUSES,
   ORDER_TYPE_LABEL,
@@ -63,11 +64,15 @@ export default function OrderDetailPage() {
   const [cancelling, setCancelling] = useState(false);
 
   const status = order.data?.status;
+  const open = Boolean(status) && !FINAL_STATUSES.includes(status);
+  const live = useOrderStream((event) => {
+    if (!event || String(event.id) === String(id)) order.reload();
+  }, open);
   useEffect(() => {
-    if (!status || FINAL_STATUSES.includes(status)) return undefined;
-    const timer = setInterval(order.reload, 15000);
+    if (!open) return undefined;
+    const timer = setInterval(order.reload, live ? 60000 : 15000);
     return () => clearInterval(timer);
-  }, [status]);
+  }, [open, live]);
 
   if (order.loading && !order.data) return <PageSpinner />;
   if (order.error && !order.data) return <ErrorState message={order.error.message} onRetry={order.reload} />;

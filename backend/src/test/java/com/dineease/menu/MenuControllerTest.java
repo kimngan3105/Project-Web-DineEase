@@ -97,6 +97,19 @@ class MenuControllerTest extends ApiTestSupport {
         mvc.perform(get("/api/v1/menu-items/manage?categoryId=1&minPrice=40000&maxPrice=60000&available=true").session(manager))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.content[*].categoryId").value(everyItem(is(1))));
         mvc.perform(get("/api/v1/menu-items/manage").session(login(CASHIER))).andExpect(status().isForbidden());
+
+        String body = mvc.perform(get("/api/v1/menu-items/manage?size=100&sort=categoryName,asc&sort=price,desc").session(manager))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        tools.jackson.databind.JsonNode rows = json.readTree(body).get("content");
+        for (int i = 1; i < rows.size(); i++) {
+            String before = rows.get(i - 1).get("categoryName").asText();
+            String now = rows.get(i).get("categoryName").asText();
+            org.assertj.core.api.Assertions.assertThat(before.compareToIgnoreCase(now)).isLessThanOrEqualTo(0);
+            if (before.equalsIgnoreCase(now)) {
+                org.assertj.core.api.Assertions.assertThat(rows.get(i - 1).get("price").decimalValue())
+                        .isGreaterThanOrEqualTo(rows.get(i).get("price").decimalValue());
+            }
+        }
     }
 
     @Test

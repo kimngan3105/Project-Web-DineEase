@@ -8,6 +8,8 @@ import { PageSpinner } from '../../components/Spinner.jsx';
 import { useToast } from '../../components/Toast.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useAsync } from '../../hooks/useAsync.js';
+import { useOrderStream } from '../../hooks/useOrderStream.js';
+import LiveStatus from '../../components/LiveStatus.jsx';
 import { NEXT_STATUS, formatClock, minutesSince } from '../../utils/orderStatus.js';
 
 const COLUMNS = [
@@ -67,11 +69,24 @@ export default function KitchenPage() {
   const toast = useToast();
   const orders = useAsync(() => staff.kitchenOrders(), []);
   const [busyId, setBusyId] = useState(null);
+  const [fresh, setFresh] = useState(0);
+  const live = useOrderStream((event) => {
+    if (event?.status === 'CONFIRMED') setFresh((n) => n + 1);
+    orders.reload();
+  });
 
   useEffect(() => {
-    const timer = setInterval(orders.reload, 10000);
+    const timer = setInterval(orders.reload, live ? 30000 : 10000);
     return () => clearInterval(timer);
-  }, []);
+  }, [live]);
+
+  useEffect(() => {
+    const base = 'Kitchen · DineEase';
+    document.title = fresh > 0 ? `(${fresh}) ${base}` : base;
+    return () => {
+      document.title = 'DineEase';
+    };
+  }, [fresh]);
 
   async function advance(order, status) {
     setBusyId(order.id);
@@ -94,9 +109,17 @@ export default function KitchenPage() {
         title="Kitchen"
         intro="Oldest tickets first. Red means waiting 20 minutes or more."
         actions={
-          <Button variant="ghost" size="sm" onClick={orders.reload}>
-            <RefreshCw size={15} aria-hidden="true" /> Refresh
-          </Button>
+          <>
+            <LiveStatus live={live} />
+            {fresh > 0 && (
+              <Button variant="primary" size="sm" onClick={() => setFresh(0)} aria-live="polite">
+                {fresh} new {fresh === 1 ? 'ticket' : 'tickets'}
+              </Button>
+            )}
+            <Button variant="ghost" size="sm" onClick={orders.reload}>
+              <RefreshCw size={15} aria-hidden="true" /> Refresh
+            </Button>
+          </>
         }
       />
       <div className="grid gap-6 lg:grid-cols-3">

@@ -68,11 +68,12 @@ public class OrderService {
     private final VoucherRules voucherRules;
     private final StockLedger stock;
     private final OrderViews views;
+    private final OrderEvents events;
     private final AuditService audit;
 
     public OrderService(OrderRepository orders, PaymentRepository payments, MenuItemRepository menuItems, CategoryRepository categories,
             DiningTableRepository tables, VoucherRepository vouchers, VoucherRules voucherRules, StockLedger stock, OrderViews views,
-            AuditService audit) {
+            OrderEvents events, AuditService audit) {
         this.orders = orders;
         this.payments = payments;
         this.menuItems = menuItems;
@@ -82,6 +83,7 @@ public class OrderService {
         this.voucherRules = voucherRules;
         this.stock = stock;
         this.views = views;
+        this.events = events;
         this.audit = audit;
     }
 
@@ -152,6 +154,7 @@ public class OrderService {
         order.setOrderCode("DE-" + CODE_DAY.format(order.getCreatedAt()) + "-" + String.format("%04d", order.getId()));
         orders.flush();
 
+        events.publish(order, "CREATED");
         audit.record("CREATE_ORDER", "ORDER", order.getId(), Map.of("total", order.getTotal(), "items", lines.size()));
         log.info("order {} placed by user {} total {}", order.getOrderCode(), user.getId(), order.getTotal());
         return views.of(order);
@@ -250,6 +253,7 @@ public class OrderService {
             cancel(order, reason, now);
         }
         orders.flush();
+        events.publish(order, "STATUS");
         audit.record("UPDATE_ORDER_STATUS", "ORDER", id, Map.of("from", previous.name(), "to", next.name()));
         return views.of(order);
     }
@@ -274,6 +278,7 @@ public class OrderService {
         order.setPaidAt(now);
         releaseTable(order);
         orders.flush();
+        events.publish(order, "PAID");
         audit.record("RECORD_PAYMENT", "ORDER", id, Map.of("method", method.name(), "amount", order.getTotal()));
         log.info("order {} paid by {} via {}", order.getOrderCode(), user.getId(), method);
         return views.of(order);
@@ -287,6 +292,7 @@ public class OrderService {
             Order order = orders.lock(id).orElse(null);
             if (order == null || order.getStatus() != OrderStatus.PENDING) continue;
             cancel(order, "Not confirmed within 30 minutes", Instant.now());
+            events.publish(order, "EXPIRED");
             audit.record(null, "AUTO_CANCEL_ORDER", "ORDER", id, null);
             cancelled++;
         }

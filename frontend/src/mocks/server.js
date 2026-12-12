@@ -1,3 +1,4 @@
+import { parseSort } from '../utils/sort.js';
 import * as seed from './seed.js';
 import { ingredients as seedIngredients, recipes as seedRecipes } from './ingredients.js';
 
@@ -199,15 +200,18 @@ function audit(user, action, entityType, entityId, details = null) {
 function paginate(list, query, defaultSort = 'id,desc') {
   const page = Math.max(0, Number(query.page ?? 0));
   const size = Math.min(100, Math.max(1, Number(query.size ?? 10)));
-  const [field, direction] = String(query.sort || defaultSort).split(',');
+  const keys = parseSort(query.sort).length ? parseSort(query.sort) : parseSort(defaultSort);
   const sorted = [...list].sort((a, b) => {
-    const x = a[field];
-    const y = b[field];
-    if (x === y) return 0;
-    if (x === null || x === undefined) return 1;
-    if (y === null || y === undefined) return -1;
-    const result = typeof x === 'string' ? x.localeCompare(y, 'vi') : x - y;
-    return direction === 'desc' ? -result : result;
+    for (const { field, dir } of keys) {
+      const x = a[field];
+      const y = b[field];
+      if (x === y) continue;
+      if (x === null || x === undefined) return 1;
+      if (y === null || y === undefined) return -1;
+      const result = typeof x === 'string' ? x.localeCompare(y, 'vi') : x - y;
+      if (result !== 0) return dir === 'desc' ? -result : result;
+    }
+    return 0;
   });
   return {
     content: sorted.slice(page * size, page * size + size),

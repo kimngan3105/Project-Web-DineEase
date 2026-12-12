@@ -1,0 +1,10 @@
+.git
+.env
+**/node_modules
+frontend/dist
+backend/target
+backend/logs
+backend/uploads
+database
+docs
+*.zip

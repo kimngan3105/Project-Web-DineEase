@@ -58,6 +58,12 @@ class AuthControllerTest extends ApiTestSupport {
     }
 
     @Test
+    void unknownEmailGetsTheSameAnswerAsAWrongPassword() throws Exception {
+        mvc.perform(withJson(post("/api/v1/auth/login"), new Login("nobody-" + uniqueEmail(), "Wrong1234"))).andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("BAD_CREDENTIALS"));
+    }
+
+    @Test
     void postWithoutCsrfTokenIsRejected() throws Exception {
         mvc.perform(post("/api/v1/auth/logout").session(login(CUSTOMER)).contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("CSRF_INVALID"));

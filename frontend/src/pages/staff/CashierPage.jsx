@@ -9,6 +9,8 @@ import PageHeader from '../../components/PageHeader.jsx';
 import { PageSpinner } from '../../components/Spinner.jsx';
 import { useToast } from '../../components/Toast.jsx';
 import { useAsync } from '../../hooks/useAsync.js';
+import { useOrderStream } from '../../hooks/useOrderStream.js';
+import LiveStatus from '../../components/LiveStatus.jsx';
 import {
   ORDER_TYPE_LABEL,
   PAYMENT_METHOD_LABEL,
@@ -130,11 +132,16 @@ export default function CashierPage() {
   const [selected, setSelected] = useState(null);
   const [paying, setPaying] = useState(null);
   const [busyId, setBusyId] = useState(null);
+  const [fresh, setFresh] = useState(0);
+  const live = useOrderStream((event) => {
+    if (event?.change === 'CREATED') setFresh((n) => n + 1);
+    orders.reload();
+  });
 
   useEffect(() => {
-    const timer = setInterval(orders.reload, 15000);
+    const timer = setInterval(orders.reload, live ? 30000 : 15000);
     return () => clearInterval(timer);
-  }, []);
+  }, [live]);
 
   async function quick(order, status) {
     setBusyId(order.id);
@@ -157,9 +164,17 @@ export default function CashierPage() {
       <PageHeader
         title="Cashier"
         actions={
-          <Button variant="ghost" size="sm" onClick={orders.reload}>
-            <RefreshCw size={15} aria-hidden="true" /> Refresh
-          </Button>
+          <>
+            <LiveStatus live={live} />
+            {fresh > 0 && (
+              <Button variant="primary" size="sm" onClick={() => setFresh(0)} aria-live="polite">
+                {fresh} new {fresh === 1 ? 'order' : 'orders'}
+              </Button>
+            )}
+            <Button variant="ghost" size="sm" onClick={orders.reload}>
+              <RefreshCw size={15} aria-hidden="true" /> Refresh
+            </Button>
+          </>
         }
       />
       <div className="space-y-12">

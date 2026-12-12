@@ -10,5 +10,7 @@ logging:
 
 dineease:
   upload-dir: target/test-uploads
+  rate-limit:
+    enabled: false
   orders:
     expiry-check-ms: 3600000
