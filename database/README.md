@@ -13,6 +13,8 @@ Location: `backend/src/main/resources/db/migration`
 
 ## Tables
 
+ERD: [`erd/DineEase_ERD.png`](erd/DineEase_ERD.png) (how to regenerate it: [`erd/README.md`](erd/README.md))
+
 | Module | Tables |
 |---|---|
 | A. Users and security | `roles`, `users`, `user_roles`, `shifts`, `audit_logs` |

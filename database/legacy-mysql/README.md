@@ -14,7 +14,7 @@ MySQL database for **DineEase**, the restaurant ordering & management system. It
 | `load_csv.sql` | Loads `data/*.csv` into the empty tables (alternative to `sample_data.sql`) | 5 |
 | `queries.sql` | Every query the backend needs, grouped by feature, with comments | 6–9 |
 | `transaction_test.sql` | Demo of order creation: one COMMIT, one failure + ROLLBACK | 10 |
-| `erd/DineEase_ERD.png` / `.pdf` | ERD (crow's foot), generated from the live schema | 2 |
+| [`../erd/`](../erd/README.md) | ERD of the current PostgreSQL schema (replaces this design's old 7-table ERD; `tools/make_erd.py erd` can still redraw the old one) | 2 |
 | `docs/Database_Requirements.md` | Features, tables, business rules, open questions | 1 |
 | `docs/Data_Dictionary.xlsx` | Every column, type, constraint, index and enum value | 3 |
 | `docs/database_testing.xlsx` | 51 test cases with expected and **actual** results | 11 |
