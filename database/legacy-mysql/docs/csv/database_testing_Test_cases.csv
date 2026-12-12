@@ -1,0 +1,52 @@
+﻿Test case ID,Area,Test description,Input data,Expected result,Actual result,Pass/Fail
+TC01,Users,Insert a user with a duplicate email,email = 'ha.nguyen@example.com' (already used by user 4),"Rejected (error 1062, uq_users_email)",Rejected: 1062 Duplicate entry 'ha.nguyen@example.com' for key 'users.uq_users_email',PASS
+TC02,Users,Duplicate email in different letter case,email = 'HA.NGUYEN@EXAMPLE.COM',"Rejected (case-insensitive collation, error 1062)",Rejected: 1062 Duplicate entry 'HA.NGUYEN@EXAMPLE.COM' for key 'users.uq_users_email',PASS
+TC03,Users,Insert a user with an invalid phone number,phone = '12345',"Rejected (error 3819, chk_users_phone)",Rejected: 3819 Check constraint 'chk_users_phone' is violated.,PASS
+TC04,Users,Insert a user with a role outside the ENUM,role = 'SUPERADMIN',"Rejected (error 1265, strict mode)",Rejected: 1265 Data truncated for column 'role' at row 1,PASS
+TC05,Users,Insert a user without a password hash,password_hash = NULL,"Rejected (error 1048, NOT NULL)",Rejected: 1048 Column 'password_hash' cannot be null,PASS
+TC06,Orders,Insert an order with an invalid user ID,user_id = 999 (does not exist),"Rejected (error 1452, fk_orders_user)","Rejected: 1452 Cannot add or update a child row: a foreign key constraint fails (`dineease`.`orders`, CONSTRAINT `fk_orders_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE RESTRICT ON UPDATE CASCADE)",PASS
+TC07,Menu,Insert a menu item with an invalid category ID,category_id = 999,"Rejected (error 1452, fk_menu_items_category)","Rejected: 1452 Cannot add or update a child row: a foreign key constraint fails (`dineease`.`menu_items`, CONSTRAINT `fk_menu_items_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE RESTRICT ON UPDATE CASCADE)",PASS
+TC08,Menu,Insert a negative price,price = -5000,"Rejected (error 3819, chk_menu_items_price)",Rejected: 3819 Check constraint 'chk_menu_items_price' is violated.,PASS
+TC09,Menu,Insert a duplicate category name,category_name = 'Drinks',"Rejected (error 1062, uq_categories_name)",Rejected: 1062 Duplicate entry 'Drinks' for key 'categories.uq_categories_name',PASS
+TC10,OrderDetails,Insert a quantity of zero,"order 1, item 2, quantity = 0","Rejected (error 3819, chk_order_details_qty)",Rejected: 3819 Check constraint 'chk_order_details_qty' is violated.,PASS
+TC11,OrderDetails,Insert a quantity above the cart limit,quantity = 51,"Rejected (error 3819, max 50 per dish)",Rejected: 3819 Check constraint 'chk_order_details_qty' is violated.,PASS
+TC12,OrderDetails,line_total different from quantity x unit_price,"quantity 2, unit_price 55000, line_total 100000","Rejected (error 3819, chk_order_details_total)",Rejected: 3819 Check constraint 'chk_order_details_total' is violated.,PASS
+TC13,OrderDetails,Same dish twice in one order,order 1 already has item 6; insert item 6 again,"Rejected (error 1062, uq_order_details_item)",Rejected: 1062 Duplicate entry '1-6' for key 'order_details.uq_order_details_item',PASS
+TC14,Orders,Order total that does not add up,"subtotal 100000, discount 0, vat 10000, total 999","Rejected (error 3819, chk_orders_total)",Rejected: 3819 Check constraint 'chk_orders_total' is violated.,PASS
+TC15,Orders,Discount larger than subtotal,"subtotal 100000, discount 150000","Rejected (error 3819, chk_orders_amounts)",Rejected: 3819 Check constraint 'chk_orders_amounts' is violated.,PASS
+TC16,Orders,DINE_IN order without a table,"order_type = 'DINE_IN', table_id = NULL","Rejected (error 3819, chk_orders_table)",Rejected: 3819 Check constraint 'chk_orders_table' is violated.,PASS
+TC17,Orders,TAKEAWAY order with a table,"order_type = 'TAKEAWAY', table_id = 1","Rejected (error 3819, chk_orders_table)",Rejected: 3819 Check constraint 'chk_orders_table' is violated.,PASS
+TC18,Orders,Status value that is not allowed,order_status = 'COMPLETED',"Rejected (error 1265, ENUM)",Rejected: 1265 Data truncated for column 'order_status' at row 1,PASS
+TC19,Orders,PAID order without paid_at,"order_status = 'PAID', paid_at = NULL","Rejected (error 3819, chk_orders_paid_at)",Rejected: 3819 Check constraint 'chk_orders_paid_at' is violated.,PASS
+TC20,Vouchers,Duplicate voucher code,code = 'WELCOME10',Rejected (error 1062),Rejected: 1062 Duplicate entry 'WELCOME10' for key 'vouchers.uq_vouchers_code',PASS
+TC21,Vouchers,Percent voucher above 100%,"discount_type = 'PERCENT', discount_value = 150","Rejected (error 3819, chk_vouchers_value)",Rejected: 3819 Check constraint 'chk_vouchers_value' is violated.,PASS
+TC22,Vouchers,Voucher that ends before it starts,"valid_from 2026-02-01, valid_to 2026-01-01","Rejected (error 3819, chk_vouchers_dates)",Rejected: 3819 Check constraint 'chk_vouchers_dates' is violated.,PASS
+TC23,Integrity,Delete a category that still has dishes,DELETE category 2 (Noodle Soups),"Rejected (error 1451, ON DELETE RESTRICT)","Rejected: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`dineease`.`menu_items`, CONSTRAINT `fk_menu_items_category` FOREIGN KEY (`category_id`) REFERENCES `categories` (`category_id`) ON DELETE RESTRICT ON UPDATE CASCADE)",PASS
+TC24,Integrity,Delete a dish that appears in old orders,DELETE menu item 6 (Phở Bò Tái),Rejected (error 1451); backend soft-deletes instead,"Rejected: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`dineease`.`order_details`, CONSTRAINT `fk_order_details_item` FOREIGN KEY (`item_id`) REFERENCES `menu_items` (`item_id`) ON DELETE RESTRICT ON UPDATE CASCADE)",PASS
+TC25,Integrity,Delete a user who has orders,DELETE user 4,Rejected (error 1451); admin locks the account instead,"Rejected: 1451 Cannot delete or update a parent row: a foreign key constraint fails (`dineease`.`orders`, CONSTRAINT `fk_orders_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE RESTRICT ON UPDATE CASCADE)",PASS
+TC26,Integrity,Delete an order removes its lines,DELETE order 1 (3 lines),"Order deleted, its 3 order_details rows deleted (CASCADE)",OK; remaining detail rows of order 1 = 0,PASS
+TC27,Transactions,Create an order with multiple items (transaction 8.3),"user 5, TAKEAWAY, items 19x2, 30x1, 25x3","COMMIT: 1 order + 3 lines, subtotal 184000, total 202400","Committed order DE-20261205-0021: 3 lines, subtotal 184000, VAT 18400, total 202400",PASS
+TC28,Transactions,Second line fails (quantity 0) during order creation,items 19x2 then 30x0,ROLLBACK: no order and no lines saved,"ROLLED BACK (3819 Check constraint 'chk_order_details_qty' is violated.); orders 20->20, order_details 60->60",PASS
+TC29,Transactions,Order contains a sold-out dish,"items 19x1 then 5x1 (Nem Nướng, is_available = FALSE)",ROLLBACK: no order and no lines saved,"ROLLED BACK (item 5 not orderable (ROW_COUNT=0)); orders 20->20, order_details 60->60",PASS
+TC30,Transactions,Order contains a dish that does not exist,items 19x1 then 999x1,ROLLBACK: no order and no lines saved,"ROLLED BACK (item 999 not orderable (ROW_COUNT=0)); orders 20->20, order_details 60->60",PASS
+TC31,Orders,Retrieve a customer's order history,"user_id = 4, newest first","Orders 14, 5, 1 in that order","Returned order_ids [14, 5, 1]",PASS
+TC32,Orders,Update an order status,order 20: PENDING -> CONFIRMED,"1 row updated, status = CONFIRMED",1 row updated; status now CONFIRMED,PASS
+TC33,Orders,Skip steps in the status flow (query 8.8),order 20: PENDING -> PAID,"0 rows updated, status stays PENDING",0 rows updated; status still PENDING,PASS
+TC34,Orders,Customer cancels own PENDING order (query 8.7),"order 19, user 11","1 row updated, status = CANCELLED",1 rows updated; status CANCELLED,PASS
+TC35,Orders,Customer cancels an order already CONFIRMED,"order 17, user 8",0 rows updated (backend returns 409),0 rows updated; status CONFIRMED,PASS
+TC36,Orders,Customer cancels another customer's order,order 20 (user 12) by user 4,0 rows updated (backend returns 403/404),0 rows updated; status PENDING,PASS
+TC37,Orders,Change current menu price,"Phở Bò Tái price 65000 -> 80000, then read order 1",Historical order price unchanged (60000),"Menu price now 80000; order 1 still unit_price 60000, line_total 120000",PASS
+TC38,Menu,Search menu without accents,q = 'pho',"Phở Bò Tái, Phở Gà","Found ['Phở Bò Tái', 'Phở Gà']",PASS
+TC39,Menu,Search with 'd' for the letter 'đ',q = 'dau hu',Đậu Hũ Chiên Sả,Found ['Đậu Hũ Chiên Sả'],PASS
+TC40,Menu,Customer menu hides removed dishes and hidden categories (7.2),no filter,"33 dishes (Nước Mía and Bánh Chưng hidden), 3 marked sold out","33 dishes shown, 3 of them sold out",PASS
+TC41,Vouchers,Valid voucher with cap,"LUNCH15, user 7, subtotal 345000, DINE_IN","VALID, discount 50000 (15% capped at 50000)","VALID, discount 50000",PASS
+TC42,Vouchers,First-order voucher for a returning customer,"WELCOME10, user 4 (has orders)",VOUCHER_FIRST_ORDER_ONLY,"VOUCHER_FIRST_ORDER_ONLY, discount 20000",PASS
+TC43,Vouchers,Takeaway voucher on a dine-in order,"TAKEAWAY20K, DINE_IN",VOUCHER_ORDER_TYPE,"VOUCHER_ORDER_TYPE, discount 20000",PASS
+TC44,Vouchers,Subtotal below the minimum,"FAMILY50K, subtotal 300000 (min 400000)",VOUCHER_MIN_SUBTOTAL,"VOUCHER_MIN_SUBTOTAL, discount 50000",PASS
+TC45,Vouchers,Expired voucher,OCTOBER30K (ended 2026-10-31),VOUCHER_EXPIRED,"VOUCHER_EXPIRED, discount 30000",PASS
+TC46,Vouchers,Voucher that has not started,TET2027 (starts 2027-01-25),VOUCHER_NOT_STARTED,"VOUCHER_NOT_STARTED, discount 60000",PASS
+TC47,Vouchers,Voucher disabled by admin,TESTDISABLED,VOUCHER_INACTIVE,"VOUCHER_INACTIVE, discount 100000",PASS
+TC48,Users,Sample account password hash works with BCrypt,admin@dineease.vn / 'Password123',BCrypt check succeeds for the right password only,"Hash prefix $2a$10$; 'Password123' matches, wrong password does not",PASS
+TC49,Users,updated_at changes automatically,UPDATE user 4 address,updated_at set to the current time,updated_at 2026-10-02 19:12:00 -> 2026-12-05 04:45:24,PASS
+TC50,Sample data,Sample order amounts are consistent,all 20 sample orders,"0 mismatches (subtotal = sum of lines, VAT 10%, total formula)","0 orders with wrong subtotal, 0 with wrong VAT/total",PASS
+TC51,Sample data,Import database.sql + sample_data.sql on a clean server,mysql < database.sql; mysql < sample_data.sql,"No errors; 14 users, 8 categories, 35 dishes, 20 orders, 60 lines, all 7 statuses","users 14, categories 8, menu_items 35, orders 20, order_details 60, distinct statuses 7",PASS

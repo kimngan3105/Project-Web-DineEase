@@ -1,0 +1,74 @@
+﻿Table,Column,Data type,Null allowed,Default,Keys & constraints,Purpose
+users,user_id,INT UNSIGNED,NO,,PK; AUTO_INCREMENT,Unique user ID
+users,full_name,VARCHAR(100),NO,,CHECK: chk_users_full_name,User's full name (min 2 characters)
+users,email,VARCHAR(100),NO,,UNIQUE; CHECK: chk_users_email,"Login email, unique (case-insensitive)"
+users,password_hash,VARCHAR(255),NO,,,"BCrypt hash made by the backend, never plain text"
+users,phone,VARCHAR(20),YES,,CHECK: chk_users_phone,Vietnamese mobile: 10 digits starting with 0
+users,address,VARCHAR(255),YES,,,"Optional, editable on the Profile page"
+users,role,"ENUM('CUSTOMER','STAFF','ADMIN')",NO,CUSTOMER,,"CUSTOMER, STAFF or ADMIN"
+users,is_active,BOOLEAN (TINYINT(1)),NO,TRUE,,FALSE = account locked by an admin
+users,created_at,DATETIME,NO,CURRENT_TIMESTAMP,,Row creation time (set by MySQL)
+users,updated_at,DATETIME,NO,CURRENT_TIMESTAMP,ON UPDATE CURRENT_TIMESTAMP,Last update time (set by MySQL)
+categories,category_id,INT UNSIGNED,NO,,PK; AUTO_INCREMENT,Category ID
+categories,category_name,VARCHAR(100),NO,,UNIQUE,Category name shown to customers
+categories,description,TEXT,YES,,,Free-text description
+categories,sort_order,INT,NO,0,,"Display order of the chips, smallest first"
+categories,is_active,BOOLEAN (TINYINT(1)),NO,TRUE,,FALSE = hidden from customers
+menu_items,item_id,INT UNSIGNED,NO,,PK; AUTO_INCREMENT,Menu item (dish) ID
+menu_items,category_id,INT UNSIGNED,NO,,FK -> categories.category_id,Category ID
+menu_items,item_name,VARCHAR(150),NO,,UNIQUE,"Dish name (Vietnamese, with accents)"
+menu_items,item_name_search,VARCHAR(150),YES,,"GENERATED STORED: replace(replace(item_name,'Ä','d'),'Ä','D')",Search copy of item_name with đ replaced by d (generated)
+menu_items,description,TEXT,YES,,,Free-text description
+menu_items,price,"DECIMAL(10,2)",NO,,CHECK: chk_menu_items_price,Current selling price in VND
+menu_items,image_url,VARCHAR(255),YES,,,NULL = frontend draws a placeholder plate
+menu_items,is_available,BOOLEAN (TINYINT(1)),NO,TRUE,,"FALSE = shown as ""sold out"", cannot be ordered"
+menu_items,is_active,BOOLEAN (TINYINT(1)),NO,TRUE,,FALSE = removed from the menu (soft delete)
+menu_items,created_at,DATETIME,NO,CURRENT_TIMESTAMP,,Row creation time (set by MySQL)
+menu_items,updated_at,DATETIME,NO,CURRENT_TIMESTAMP,ON UPDATE CURRENT_TIMESTAMP,Last update time (set by MySQL)
+orders,order_id,INT UNSIGNED,NO,,PK; AUTO_INCREMENT,Order ID
+orders,order_code,VARCHAR(30),NO,,UNIQUE,"Readable code shown to customers, e.g. DE-20261205-0001"
+orders,user_id,INT UNSIGNED,NO,,FK -> users.user_id,Customer who placed the order
+orders,order_type,"ENUM('DINE_IN','TAKEAWAY')",NO,,CHECK: chk_orders_table,DINE_IN or TAKEAWAY
+orders,table_id,INT UNSIGNED,YES,,FK -> dining_tables.table_id; CHECK: chk_orders_table,"Required for DINE_IN, must be NULL for TAKEAWAY"
+orders,order_status,"ENUM('PENDING','CONFIRMED','PREPARING','READY','SERVED','PAID','CANCELLED')",NO,PENDING,CHECK: chk_orders_paid_at,Current status (see Enum values sheet)
+orders,payment_method,"ENUM('CASH','CARD','TRANSFER')",NO,CASH,,Simulated: only the choice is recorded
+orders,voucher_id,INT UNSIGNED,YES,,FK -> vouchers.voucher_id,Voucher ID
+orders,subtotal,"DECIMAL(10,2)",NO,,"CHECK: chk_orders_amounts, chk_orders_total",Sum of order_details.line_total
+orders,discount_amount,"DECIMAL(10,2)",NO,0.00,"CHECK: chk_orders_amounts, chk_orders_total","Discount from the voucher, in VND"
+orders,vat_amount,"DECIMAL(10,2)",NO,0.00,"CHECK: chk_orders_amounts, chk_orders_total",VAT 10% of (subtotal - discount_amount)
+orders,total,"DECIMAL(10,2)",NO,,CHECK: chk_orders_total,Amount to pay = subtotal - discount_amount + vat_amount
+orders,notes,VARCHAR(500),YES,,,"Customer note, max 500 characters (checkout form limit)"
+orders,cancel_reason,VARCHAR(255),YES,,,Filled when order_status = CANCELLED
+orders,paid_at,DATETIME,YES,,CHECK: chk_orders_paid_at,Filled when order_status = PAID
+orders,created_at,DATETIME,NO,CURRENT_TIMESTAMP,,Row creation time (set by MySQL)
+orders,updated_at,DATETIME,NO,CURRENT_TIMESTAMP,ON UPDATE CURRENT_TIMESTAMP,Last update time (set by MySQL)
+order_details,order_detail_id,INT UNSIGNED,NO,,PK; AUTO_INCREMENT,Order line ID
+order_details,order_id,INT UNSIGNED,NO,,"FK -> orders.order_id; UNIQUE (uq_order_details_item, composite)",Order ID
+order_details,item_id,INT UNSIGNED,NO,,"FK -> menu_items.item_id; UNIQUE (uq_order_details_item, composite)",Menu item (dish) ID
+order_details,item_name,VARCHAR(150),NO,,,Snapshot of the dish name at order time
+order_details,quantity,SMALLINT UNSIGNED,NO,,"CHECK: chk_order_details_qty, chk_order_details_total","Number of portions, 1 to 50"
+order_details,unit_price,"DECIMAL(10,2)",NO,,"CHECK: chk_order_details_price, chk_order_details_total",Price of one portion at order time (copied from menu_items.price)
+order_details,line_total,"DECIMAL(10,2)",NO,,CHECK: chk_order_details_total,quantity x unit_price
+dining_tables,table_id,INT UNSIGNED,NO,,PK; AUTO_INCREMENT,Dining table ID
+dining_tables,table_code,VARCHAR(10),NO,,UNIQUE,"Shown as ""Table A01"""
+dining_tables,capacity,TINYINT UNSIGNED,NO,,CHECK: chk_dining_tables_capacity,Number of seats
+dining_tables,is_active,BOOLEAN (TINYINT(1)),NO,TRUE,,FALSE = disabled / hidden
+vouchers,voucher_id,INT UNSIGNED,NO,,PK; AUTO_INCREMENT,Voucher ID
+vouchers,code,VARCHAR(30),NO,,UNIQUE,"Upper case, e.g. WELCOME10"
+vouchers,title,VARCHAR(150),NO,,,Voucher title shown on the card
+vouchers,description,TEXT,YES,,,Free-text description
+vouchers,discount_type,"ENUM('PERCENT','FIXED')",NO,,CHECK: chk_vouchers_value,PERCENT or FIXED amount
+vouchers,discount_value,"DECIMAL(10,2)",NO,,CHECK: chk_vouchers_value,"PERCENT: 1-100, FIXED: amount in VND"
+vouchers,max_discount,"DECIMAL(10,2)",YES,,CHECK: chk_vouchers_max,"Cap for PERCENT vouchers, NULL = no cap"
+vouchers,min_subtotal,"DECIMAL(10,2)",NO,0.00,CHECK: chk_vouchers_min,
+vouchers,order_type,"ENUM('DINE_IN','TAKEAWAY')",YES,,,NULL = both order types
+vouchers,first_order_only,BOOLEAN (TINYINT(1)),NO,FALSE,,
+vouchers,usage_limit,INT UNSIGNED,YES,,CHECK: chk_vouchers_limits,"Total uses for all customers, NULL = unlimited"
+vouchers,per_user_limit,INT UNSIGNED,YES,1,CHECK: chk_vouchers_limits,"Uses per customer, NULL = unlimited"
+vouchers,valid_from,DATETIME,NO,,CHECK: chk_vouchers_dates,Start of validity
+vouchers,valid_to,DATETIME,NO,,CHECK: chk_vouchers_dates,End of validity
+vouchers,is_featured,BOOLEAN (TINYINT(1)),NO,FALSE,,Highlighted in the home page promo banner
+vouchers,is_active,BOOLEAN (TINYINT(1)),NO,TRUE,,FALSE = disabled by admin
+vouchers,image_url,VARCHAR(255),YES,,,
+vouchers,created_at,DATETIME,NO,CURRENT_TIMESTAMP,,Row creation time (set by MySQL)
+vouchers,updated_at,DATETIME,NO,CURRENT_TIMESTAMP,ON UPDATE CURRENT_TIMESTAMP,Last update time (set by MySQL)

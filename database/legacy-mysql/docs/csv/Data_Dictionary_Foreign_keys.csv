@@ -1,0 +1,7 @@
+﻿Constraint,Child table.column,Parent table.column,Relationship,ON UPDATE,ON DELETE
+fk_menu_items_category,menu_items.category_id,categories.category_id,categories 1 : N menu_items,CASCADE,RESTRICT
+fk_orders_table,orders.table_id,dining_tables.table_id,dining_tables 0..1 : N orders,RESTRICT,RESTRICT
+fk_orders_user,orders.user_id,users.user_id,users 1 : N orders,CASCADE,RESTRICT
+fk_orders_voucher,orders.voucher_id,vouchers.voucher_id,vouchers 0..1 : N orders,CASCADE,RESTRICT
+fk_order_details_item,order_details.item_id,menu_items.item_id,menu_items 1 : N order_details,CASCADE,RESTRICT
+fk_order_details_order,order_details.order_id,orders.order_id,orders 1 : 1..N order_details,CASCADE,CASCADE

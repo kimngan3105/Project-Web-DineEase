@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/dineease_test}
+  flyway:
+    clean-disabled: false
+
+logging:
+  file:
+    name: target/test.log
+
+dineease:
+  upload-dir: target/test-uploads
+  orders:
+    expiry-check-ms: 3600000
